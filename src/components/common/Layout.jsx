@@ -1,7 +1,7 @@
 import React from 'react'
 import { Outlet } from 'react-router-dom'
-import Sidebar from '../components/common/Sidebar'
-import Header from '../components/common/Header'
+import Sidebar from './Sidebar'
+import Header from './Header'
 
 export default function Layout() {
   return (

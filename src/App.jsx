@@ -6,7 +6,7 @@ import Course from './pages/Course'
 import Batch from './pages/Batch'
 import Student from './pages/Student'
 import ProtectedRoute from './components/common/ProtectedRoute'
-import Layout from './pages/layout'
+import Layout from './components/common/Layout'
 
 export default function App() {
   const routers = createBrowserRouter([
