@@ -1,8 +1,8 @@
 import React from 'react'
 import { FaBook, FaLayerGroup, FaUsers } from 'react-icons/fa'
 import StatCard from '../components/dasboard/StatCard'
+import CourseChart from '../components/dasboard/CourseChart'
 import BatchChart from '../components/dasboard/BatchChart'
-import StudentChart from '../components/dasboard/StudentChart'
 
 const getData = (key) => JSON.parse(localStorage.getItem(key)) || []
 
@@ -40,8 +40,8 @@ export default function Dasboard() {
             </div>
 
             <div className="grid grid-cols-2 gap-6">
-                <BatchChart data={studentsPerCourse} />
-                <StudentChart data={studentsPerBatch} />
+                <CourseChart data={studentsPerCourse} />
+                <BatchChart data={studentsPerBatch} />
             </div>
         </div>
     )

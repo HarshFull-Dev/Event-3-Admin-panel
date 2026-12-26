@@ -29,12 +29,12 @@ export default function CrudPage({ storageKey, title, fields, usedBy }) {
   // Show the course/batch name instead of its saved id
   const display = (field, item) =>
     field.options
-      ? field.options.find((o) => String(o.id) === String(item[field.name]))?.name || '-'
+      ? field.options.find((option) => String(option.id) === String(item[field.name]))?.name || '-'
       : item[field.name]
 
   const openAdd = () => {
     // A batch needs a course, and a student needs a batch
-    const missing = fields.find((f) => f.options && f.options.length === 0)
+    const missing = fields.find((field) => field.options && field.options.length === 0)
     if (missing) {
       Swal.fire({ icon: 'info', title: `Add a ${missing.label.toLowerCase()} first`, confirmButtonColor: '#14284B' })
       return
@@ -53,11 +53,11 @@ export default function CrudPage({ storageKey, title, fields, usedBy }) {
     setShowForm(false)
   }
 
-  const handleSubmit = (e) => {
-    e.preventDefault()
-    const form = e.target
+  const handleSubmit = (extract) => {
+    extract.preventDefault()
+    const form = extract.target
     const record = {}
-    fields.forEach((f) => { record[f.name] = form.elements[f.name].value.trim() })
+    fields.forEach((field) => { record[field.name] = form.elements[field.name].value.trim() })
 
     if (Object.values(record).some((value) => !value)) {
       Swal.fire({ icon: 'warning', title: 'Please fill all fields', confirmButtonColor: '#14284B' })
@@ -119,7 +119,7 @@ export default function CrudPage({ storageKey, title, fields, usedBy }) {
       {/* The form opens only after clicking Add or Edit */}
       {showForm && (
       <form key={editId || 'new'} noValidate onSubmit={handleSubmit} className="rounded-2xl bg-white p-6 shadow-sm border-t-4 border-[#E0B657]">
-        <h2 className="mb-4 font-serif font-bold text-lg text-[#14284B]">{editing ? 'Edit' : 'Add'} {title}</h2>
+        {/* <h2 className="mb-4 font-serif font-bold text-lg text-[#14284B]">{editing ? 'Edit' : 'Add'} {title}</h2> */}
         <div className="grid grid-cols-4 gap-4">
           {fields.map((f) => (
             <label key={f.name} className="font-medium text-gray-700">
